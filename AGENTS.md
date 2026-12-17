@@ -111,3 +111,9 @@ they match the task:
 
 Preserve unowned human or agent work. Report concrete validation evidence in
 handoffs instead of confidence language.
+
+## GitHub Actions
+
+- GitHub Actions are locked in `.github/workflows/actions.lock`. After changing any `uses:`, run
+  `gh actions-lock` and commit both files. See `docs/github-actions.md`. Never edit or delete the
+  lockfile by hand.
