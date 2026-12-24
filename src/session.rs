@@ -577,4 +577,12 @@ mod tests {
         fs_err::remove_file(temp)?;
         Ok(())
     }
+
+    #[test]
+    fn source_digest_is_lowercase_hex_sha256() {
+        assert_eq!(
+            source_digest("abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
 }
