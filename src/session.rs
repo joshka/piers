@@ -333,8 +333,10 @@ fn now_millis() -> Result<u128> {
 
 /// Returns a stable SHA-256 digest for session entries that refer to source.
 pub fn source_digest(source: &str) -> String {
-    let digest = Sha256::digest(source.as_bytes());
-    format!("{digest:x}")
+    Sha256::digest(source.as_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 #[cfg(test)]
