@@ -11,7 +11,6 @@ use anyhow::{Result, anyhow};
 use tracing::debug;
 use wasmtime::component::{Component, Linker};
 use wasmtime::{Config, Engine, Store};
-use wasmtime_wasi::p2::bindings::sync::LinkOptions;
 use wasmtime_wasi::{ResourceTable, WasiCtx, WasiCtxBuilder, WasiCtxView, WasiView};
 
 use crate::guest_component::Guest;
@@ -65,11 +64,7 @@ pub fn instantiate_artifact(engine: &Engine, artifact: &Path) -> Result<(Store<H
     let component = Component::from_file(engine, artifact)
         .map_err(|error| anyhow!("load guest component {}: {error:#}", artifact.display()))?;
     let mut linker = Linker::new(engine);
-    // Guests built with recent Rust versions import `exit-with-code`, which Wasmtime leaves out unless
-    // asked because WASI still marks it unstable.
-    let mut options = LinkOptions::default();
-    options.cli_exit_with_code(true);
-    wasmtime_wasi::p2::add_to_linker_with_options_sync(&mut linker, &options)
+    wasmtime_wasi::p2::add_to_linker_sync(&mut linker)
         .map_err(|error| anyhow!("add WASI Preview 2 imports to linker: {error:#}"))?;
     let mut store = Store::new(engine, HostState::new());
     let guest = Guest::instantiate(&mut store, &component, &linker).map_err(|error| {
