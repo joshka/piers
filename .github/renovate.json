@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>joshka/renovate-config"],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
+  "packageRules": [
+    {
+      "description": "These two have to be the same release",
+      "matchPackageNames": ["wasmtime", "wasmtime-wasi"],
+      "groupName": "wasmtime"
+    }
+  ]
+}
