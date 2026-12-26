@@ -23,7 +23,13 @@ fn main() -> Result<()> {
 ///
 /// The default filter is `warn` so ordinary REPL output stays readable unless a
 /// caller opts into host diagnostics.
+///
+/// Logs go to stderr. RPC mode writes its protocol to stdout and holds the stdout
+/// lock while running commands, so logging there from another thread would deadlock.
 fn init_tracing() {
     let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("warn"));
-    tracing_subscriber::fmt().with_env_filter(filter).init();
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_writer(std::io::stderr)
+        .init();
 }
